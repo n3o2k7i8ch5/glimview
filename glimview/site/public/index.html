@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GlimView — Lightweight Native Image Viewer for macOS</title>
-  <meta name="description" content="Open any photo from Finder and browse the whole folder with arrow keys. Native Swift, ~2 MB, supports JPEG XL, camera RAW, HEIC, AVIF, WebP, and PDF.">
+  <meta name="description" content="Open any photo from Finder and browse the whole folder with arrow keys. Native Swift, ~2 MB, supports JPEG XL, camera RAW, HEIC, AVIF, WebP, Sketch, and PDF.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -25,7 +25,7 @@
         <a href="#preview">Preview</a>
         <a href="#features">Features</a>
         <a href="#shortcuts">Shortcuts</a>
-        <a href="https://github.com/n3o2k7i8ch5/glimview/releases/latest" class="btn btn-sm">Download</a>
+        <a href="#download" class="btn btn-sm">Download</a>
       </nav>
     </div>
   </header>
@@ -39,9 +39,7 @@
           A lightweight, native macOS image viewer built in Swift. Double-click any file in Finder and step through the rest with arrow keys — including <strong>JPEG XL</strong> and <strong>camera RAW</strong>.
         </p>
         <div class="hero-actions">
-          <a href="https://github.com/n3o2k7i8ch5/glimview/releases/latest" class="btn btn-primary">
-            Download for macOS
-          </a>
+          <a href="#download" class="btn btn-primary">Download for macOS</a>
           <a href="#preview" class="btn btn-ghost">Try interactive preview</a>
         </div>
         <p class="hero-meta">macOS 12+ · Apple Silicon &amp; Intel · ~2 MB · Free &amp; Open Source (MIT)</p>
@@ -51,50 +49,76 @@
     <section id="preview" class="preview-section">
       <div class="container">
         <div class="section-head">
-          <h2>Built to stay out of the way</h2>
-          <p>Use the toolbar or press <kbd>←</kbd> <kbd>→</kbd>, <kbd>I</kbd>, and <kbd>R</kbd> on your keyboard.</p>
+          <h2>Exact native interface, zero chrome</h2>
+          <p>Try the real toolbar below or press <kbd>←</kbd> <kbd>→</kbd>, <kbd>[</kbd> <kbd>]</kbd>, <kbd>+</kbd> <kbd>−</kbd>, <kbd>0</kbd>, and <kbd>I</kbd>. Drag to pan when zoomed.</p>
         </div>
 
-        <div class="mac-window" role="region" aria-label="Interactive GlimView preview">
+        <div class="mac-window" role="region" aria-label="Interactive GlimView window preview">
           <div class="mac-titlebar">
-            <div class="traffic-lights" aria-hidden="true">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
+            <div class="titlebar-left">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <img src="assets/icon-256.png" alt="" class="titlebar-app-icon" width="20" height="20">
+              <span class="titlebar-app-name">GlimView</span>
             </div>
 
-            <div class="titlebar-center">
-              <span id="viewer-filename" class="filename">alpine-twilight.jxl</span>
-              <span id="viewer-badge" class="format-badge">JXL</span>
-              <span id="viewer-index" class="counter">1 / 3</span>
-            </div>
+            <div class="titlebar-groups">
+              <div class="pill-group" role="group" aria-label="Navigation">
+                <button type="button" class="pill-btn" id="btn-prev" title="Previous image (←)" aria-label="Previous image">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6l6 6"/></svg>
+                </button>
+                <button type="button" class="pill-btn" id="btn-next" title="Next image (→)" aria-label="Next image">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>
+                </button>
+              </div>
 
-            <div class="titlebar-controls">
-              <button type="button" class="tool-btn" id="btn-prev" title="Previous (←)" aria-label="Previous image">←</button>
-              <button type="button" class="tool-btn" id="btn-next" title="Next (→)" aria-label="Next image">→</button>
-              <span class="divider"></span>
-              <button type="button" class="tool-btn" id="btn-zoom-out" title="Zoom out (-)" aria-label="Zoom out">−</button>
-              <span id="viewer-zoom" class="zoom-label">Fit</span>
-              <button type="button" class="tool-btn" id="btn-zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
-              <button type="button" class="tool-btn" id="btn-rotate" title="Rotate (R)" aria-label="Rotate image">↻</button>
-              <button type="button" class="tool-btn active" id="btn-info" title="Toggle EXIF (I)" aria-label="Toggle EXIF inspector">ⓘ</button>
+              <div class="pill-group" role="group" aria-label="Zoom">
+                <button type="button" class="pill-btn" id="btn-zoom-out" title="Zoom out (⌘-)" aria-label="Zoom out">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M7 10h6"/><path d="M21 21l-6 -6"/></svg>
+                </button>
+                <button type="button" class="pill-btn" id="btn-fit" title="Fit to window (⌘0)" aria-label="Fit to window">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8v-2a2 2 0 0 1 2 -2h2"/><path d="M4 16v2a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M16 20h2a2 2 0 0 0 2 -2v-2"/></svg>
+                </button>
+                <button type="button" class="pill-btn" id="btn-zoom-in" title="Zoom in (⌘+)" aria-label="Zoom in">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M7 10h6"/><path d="M10 7v6"/><path d="M21 21l-6 -6"/></svg>
+                </button>
+              </div>
+
+              <div class="pill-group" role="group" aria-label="Rotate">
+                <button type="button" class="pill-btn" id="btn-rot-left" title="Rotate left (⌘[)" aria-label="Rotate left">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.05 11a8 8 0 1 1 .5 4m-.5 5v-5h5"/></svg>
+                </button>
+                <button type="button" class="pill-btn" id="btn-rot-right" title="Rotate right (⌘])" aria-label="Rotate right">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.95 11a8 8 0 1 0 -.5 4m.5 5v-5h-5"/></svg>
+                </button>
+              </div>
+
+              <button type="button" class="pill-solo" id="btn-info" title="Image information (⌘I)" aria-label="Toggle image information">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></svg>
+              </button>
             </div>
           </div>
 
-          <div class="mac-body">
-            <div class="canvas-stage" id="canvas-stage">
-              <img id="viewer-image" src="assets/photo-1.jpg" alt="Alpine twilight landscape" draggable="false">
-              <button type="button" class="stage-arrow stage-prev" id="stage-prev" aria-label="Previous photo">‹</button>
-              <button type="button" class="stage-arrow stage-next" id="stage-next" aria-label="Next photo">›</button>
-            </div>
+          <div class="canvas-stage" id="canvas-stage">
+            <img id="viewer-image" src="assets/photo-1.jpg" alt="alpine-twilight.jxl" draggable="false">
 
-            <aside class="exif-panel" id="exif-panel" aria-label="Image EXIF information">
-              <div class="exif-header">Inspector</div>
+            <aside class="info-popover" id="info-popover" hidden aria-label="Image information popover">
+              <div class="popover-title" id="popover-filename">alpine-twilight.jxl</div>
               <dl class="exif-list" id="exif-list"></dl>
             </aside>
-          </div>
 
-          <div class="mac-strip" id="thumb-strip" aria-label="Folder thumbnails"></div>
+            <div class="status-pill" id="status-pill">
+              <span id="pill-filename">alpine-twilight.jxl</span>
+              <span class="pill-sep">·</span>
+              <span id="pill-counter">1 / 3</span>
+              <span class="pill-sep" id="pill-zoom-sep" hidden>·</span>
+              <span id="pill-zoom" hidden>100%</span>
+              <button type="button" class="pill-collapse" id="btn-pill-toggle" title="Hide file bar (⌃⌘I)" aria-label="Toggle status pill">—</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -110,25 +134,25 @@
           <article class="card">
             <div class="card-icon">← →</div>
             <h3>Folder browsing from Finder</h3>
-            <p>Double-click any image in Finder and step through every neighbor with arrow keys. Preloads adjacent images so browsing stays instant.</p>
+            <p>Double-click any image in Finder and step through every neighbor with arrow keys. Adjacent files preload quietly so holding a key stays smooth.</p>
           </article>
 
           <article class="card">
-            <div class="card-icon">RAW</div>
-            <h3>JPEG XL, RAW &amp; everyday formats</h3>
-            <p>View JXL, ARW, CR2, CR3, NEF, RAF, DNG, ORF, RW2, HEIC, AVIF, WebP, animated GIF, PSD, Sketch previews, and multi-page PDFs.</p>
+            <div class="card-icon">RAW &amp; JXL</div>
+            <h3>JPEG XL, camera RAW &amp; everyday formats</h3>
+            <p>Opens JPEG XL, ARW, CR2, CR3, NEF, RAF, DNG, ORF, RW2, HEIC, AVIF, WebP, animated GIF &amp; WebP, PSD, Sketch previews, and multi-page PDFs.</p>
           </article>
 
           <article class="card">
             <div class="card-icon">2 MB</div>
             <h3>Pure Swift &amp; AppKit</h3>
-            <p>Starts in milliseconds and uses minimal memory. Respects macOS Light, Dark, and System appearance with crisp native controls.</p>
+            <p>Starts in milliseconds and keeps memory low. Follows macOS Light, Dark, and System appearance with clean native controls and 7 languages.</p>
           </article>
 
           <article class="card">
             <div class="card-icon">⌘ I</div>
-            <h3>EXIF &amp; side-by-side compare</h3>
-            <p>Inspect camera, lens, exposure, shutter count, and color profile in one shortcut. Open multiple windows to compare shots at 100%.</p>
+            <h3>On-demand EXIF &amp; multi-window compare</h3>
+            <p>Reads EXIF and shutter count only when you open the info popover. Open multiple windows to compare shots independently, print, or trash files.</p>
           </article>
         </div>
       </div>
@@ -138,16 +162,16 @@
       <div class="container">
         <div class="section-head">
           <h2>Keyboard first</h2>
-          <p>Every everyday action is one keystroke away.</p>
+          <p>Real macOS shortcuts built into GlimView.</p>
         </div>
 
         <div class="shortcut-grid">
           <div class="shortcut-item">
             <span class="keys"><kbd>←</kbd> <kbd>→</kbd></span>
-            <span>Previous / next image in folder</span>
+            <span>Previous / next image</span>
           </div>
           <div class="shortcut-item">
-            <span class="keys"><kbd>⌘</kbd> <kbd>+</kbd> / <kbd>−</kbd></span>
+            <span class="keys"><kbd>⌘</kbd> <kbd>+</kbd> / <kbd>⌘</kbd> <kbd>−</kbd></span>
             <span>Zoom in / zoom out</span>
           </div>
           <div class="shortcut-item">
@@ -155,16 +179,42 @@
             <span>Fit image to window</span>
           </div>
           <div class="shortcut-item">
-            <span class="keys"><kbd>⌘</kbd> <kbd>I</kbd></span>
-            <span>Show or hide EXIF inspector</span>
+            <span class="keys"><kbd>⌘</kbd> <kbd>[</kbd> / <kbd>⌘</kbd> <kbd>]</kbd></span>
+            <span>Rotate left / right</span>
           </div>
           <div class="shortcut-item">
-            <span class="keys"><kbd>R</kbd></span>
-            <span>Rotate image 90°</span>
+            <span class="keys"><kbd>⌘</kbd> <kbd>I</kbd></span>
+            <span>Show image information</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="keys"><kbd>⌃</kbd> <kbd>⌘</kbd> <kbd>I</kbd></span>
+            <span>Keep file info bar visible</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="keys"><kbd>⌘</kbd> <kbd>O</kbd> / <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>O</kbd></span>
+            <span>Open file / open in new window</span>
           </div>
           <div class="shortcut-item">
             <span class="keys"><kbd>↑</kbd> <kbd>↓</kbd></span>
-            <span>Turn PDF pages</span>
+            <span>Previous / next PDF page</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="keys"><kbd>⌘</kbd> <kbd>P</kbd> / <kbd>Delete</kbd></span>
+            <span>Print image / move to Trash</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="download-section">
+      <div class="container">
+        <div class="download-card">
+          <img src="assets/icon-256.png" alt="" width="64" height="64">
+          <h2>Get GlimView for macOS</h2>
+          <p>Notarized Apple Silicon &amp; Universal DMG installers are being prepared for the first public release. No Gatekeeper workarounds required.</p>
+          <div class="download-pills">
+            <span class="status-badge">First public DMG coming soon</span>
+            <span class="status-meta">macOS 12+ · Apple Silicon &amp; Intel · MIT License</span>
           </div>
         </div>
       </div>
@@ -181,8 +231,7 @@
         Released under the MIT License. Based on <a href="https://github.com/ixiehao/LumaView" target="_blank" rel="noopener">LumaView</a> (Copyright © 2026 LumaView contributors).
       </p>
       <div class="footer-links">
-        <a href="https://github.com/n3o2k7i8ch5/glimview" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/n3o2k7i8ch5/glimview/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/ixiehao/LumaView" target="_blank" rel="noopener">Upstream LumaView</a>
       </div>
     </div>
   </footer>
