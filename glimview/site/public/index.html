@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlimView — Lightweight Native Image Viewer for macOS</title>
+  <meta name="description" content="Open any photo from Finder and browse the whole folder with arrow keys. Native Swift, ~2 MB, supports JPEG XL, camera RAW, HEIC, AVIF, WebP, and PDF.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-blue"></span>
+    <span class="orb orb-indigo"></span>
+    <span class="orb orb-sun"></span>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/icon-256.png" alt="GlimView icon" width="28" height="28">
+        <span>GlimView</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#preview">Preview</a>
+        <a href="#features">Features</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="https://github.com/n3o2k7i8ch5/glimview/releases/latest" class="btn btn-sm">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <img src="assets/icon-256.png" alt="GlimView macOS app icon" class="hero-icon" width="116" height="116">
+        <h1>Open one photo.<br>Fly through the folder.</h1>
+        <p class="hero-sub">
+          A lightweight, native macOS image viewer built in Swift. Double-click any file in Finder and step through the rest with arrow keys — including <strong>JPEG XL</strong> and <strong>camera RAW</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="https://github.com/n3o2k7i8ch5/glimview/releases/latest" class="btn btn-primary">
+            Download for macOS
+          </a>
+          <a href="#preview" class="btn btn-ghost">Try interactive preview</a>
+        </div>
+        <p class="hero-meta">macOS 12+ · Apple Silicon &amp; Intel · ~2 MB · Free &amp; Open Source (MIT)</p>
+      </div>
+    </section>
+
+    <section id="preview" class="preview-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built to stay out of the way</h2>
+          <p>Use the toolbar or press <kbd>←</kbd> <kbd>→</kbd>, <kbd>I</kbd>, and <kbd>R</kbd> on your keyboard.</p>
+        </div>
+
+        <div class="mac-window" role="region" aria-label="Interactive GlimView preview">
+          <div class="mac-titlebar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+
+            <div class="titlebar-center">
+              <span id="viewer-filename" class="filename">alpine-twilight.jxl</span>
+              <span id="viewer-badge" class="format-badge">JXL</span>
+              <span id="viewer-index" class="counter">1 / 3</span>
+            </div>
+
+            <div class="titlebar-controls">
+              <button type="button" class="tool-btn" id="btn-prev" title="Previous (←)" aria-label="Previous image">←</button>
+              <button type="button" class="tool-btn" id="btn-next" title="Next (→)" aria-label="Next image">→</button>
+              <span class="divider"></span>
+              <button type="button" class="tool-btn" id="btn-zoom-out" title="Zoom out (-)" aria-label="Zoom out">−</button>
+              <span id="viewer-zoom" class="zoom-label">Fit</span>
+              <button type="button" class="tool-btn" id="btn-zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+              <button type="button" class="tool-btn" id="btn-rotate" title="Rotate (R)" aria-label="Rotate image">↻</button>
+              <button type="button" class="tool-btn active" id="btn-info" title="Toggle EXIF (I)" aria-label="Toggle EXIF inspector">ⓘ</button>
+            </div>
+          </div>
+
+          <div class="mac-body">
+            <div class="canvas-stage" id="canvas-stage">
+              <img id="viewer-image" src="assets/photo-1.jpg" alt="Alpine twilight landscape" draggable="false">
+              <button type="button" class="stage-arrow stage-prev" id="stage-prev" aria-label="Previous photo">‹</button>
+              <button type="button" class="stage-arrow stage-next" id="stage-next" aria-label="Next photo">›</button>
+            </div>
+
+            <aside class="exif-panel" id="exif-panel" aria-label="Image EXIF information">
+              <div class="exif-header">Inspector</div>
+              <dl class="exif-list" id="exif-list"></dl>
+            </aside>
+          </div>
+
+          <div class="mac-strip" id="thumb-strip" aria-label="Folder thumbnails"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Fast by design, native to the core</h2>
+          <p>No photo libraries to import, no background indexing, no Electron bloat.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card">
+            <div class="card-icon">← →</div>
+            <h3>Folder browsing from Finder</h3>
+            <p>Double-click any image in Finder and step through every neighbor with arrow keys. Preloads adjacent images so browsing stays instant.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">RAW</div>
+            <h3>JPEG XL, RAW &amp; everyday formats</h3>
+            <p>View JXL, ARW, CR2, CR3, NEF, RAF, DNG, ORF, RW2, HEIC, AVIF, WebP, animated GIF, PSD, Sketch previews, and multi-page PDFs.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">2 MB</div>
+            <h3>Pure Swift &amp; AppKit</h3>
+            <p>Starts in milliseconds and uses minimal memory. Respects macOS Light, Dark, and System appearance with crisp native controls.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⌘ I</div>
+            <h3>EXIF &amp; side-by-side compare</h3>
+            <p>Inspect camera, lens, exposure, shutter count, and color profile in one shortcut. Open multiple windows to compare shots at 100%.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="shortcuts" class="shortcuts-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Keyboard first</h2>
+          <p>Every everyday action is one keystroke away.</p>
+        </div>
+
+        <div class="shortcut-grid">
+          <div class="shortcut-item">
+            <span class="keys"><kbd>←</kbd> <kbd>→</kbd></span>
+            <span>Previous / next image in folder</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="keys"><kbd>⌘</kbd> <kbd>+</kbd> / <kbd>−</kbd></span>
+            <span>Zoom in / zoom out</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="keys"><kbd>⌘</kbd> <kbd>0</kbd></span>
+            <span>Fit image to window</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="keys"><kbd>⌘</kbd> <kbd>I</kbd></span>
+            <span>Show or hide EXIF inspector</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="keys"><kbd>R</kbd></span>
+            <span>Rotate image 90°</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="keys"><kbd>↑</kbd> <kbd>↓</kbd></span>
+            <span>Turn PDF pages</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon-256.png" alt="" width="22" height="22">
+        <span>GlimView</span>
+      </div>
+      <p class="footer-note">
+        Released under the MIT License. Based on <a href="https://github.com/ixiehao/LumaView" target="_blank" rel="noopener">LumaView</a> (Copyright © 2026 LumaView contributors).
+      </p>
+      <div class="footer-links">
+        <a href="https://github.com/n3o2k7i8ch5/glimview" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/n3o2k7i8ch5/glimview/releases/latest" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
