@@ -1,6 +1,8 @@
-# LumaView
+# GlimView
 
 **A lightweight native image viewer for macOS.**
+
+> Based on [LumaView](https://github.com/ixiehao/LumaView) (MIT License, Copyright © 2026 LumaView contributors). See [LICENSE](LICENSE) for details.
 
 Open an image or folder and browse with the arrow keys. Everyday controls stay
 close at hand.
