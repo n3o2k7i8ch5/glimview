@@ -14,6 +14,7 @@ cp "$ICON_SVG" "$ROOT_DIR/Branding/LumaAppIcon-RoundedFrame.svg"
 cp "$ICON_SVG" "$ROOT_DIR/Branding/LumaLogo-RoundedFrame.svg"
 
 /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $APP_NAME" "$ROOT_DIR/LumaView/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :CFBundleName $APP_NAME" "$ROOT_DIR/LumaView/Info.plist"
 
 python3 - "$ROOT_DIR" "$APP_NAME" "$BUNDLE_ID" "$GITHUB_OWNER" "$GITHUB_REPO" "$WEBSITE_URL" "$UPSTREAM_REPO" <<'PY'
 import glob
@@ -54,6 +55,7 @@ def patch_update_checker(s):
         f'let root = "{website_url}"',
         s,
     )
+    s = s.replace('"LumaView update checker"', f'"{app_name} update checker"')
     return s
 
 replace_file("LumaView/UpdateChecker.swift", patch_update_checker)
@@ -61,6 +63,39 @@ replace_file("LumaView/UpdateChecker.swift", patch_update_checker)
 replace_file("LumaView/LumaAboutWindow.swift", lambda s: (
     s.replace('number.map { "LumaView \\($0)"', f'number.map {{ "{app_name} \\($0)"')
      .replace('Text("LumaView")', f'Text("{app_name}")')
+))
+
+def patch_app_swift(s):
+    for old in (
+        "About LumaView", "关于 LumaView", "LumaViewについて",
+        "Hide LumaView", "隐藏 LumaView", "LumaViewを隠す",
+        "Quit LumaView", "退出 LumaView", "LumaViewを終了",
+        "LumaView Help", "LumaView 帮助", "LumaViewヘルプ",
+    ):
+        s = s.replace(f'"{old}"', f'"{old.replace("LumaView", app_name)}"')
+    s = s.replace('NSTextField(labelWithString: "LumaView")', f'NSTextField(labelWithString: "{app_name}")')
+    s = s.replace('setAccessibilityLabel("LumaView")', f'setAccessibilityLabel("{app_name}")')
+    return s
+
+replace_file("LumaView/LumaViewApp.swift", patch_app_swift)
+
+replace_file("LumaView/ContentView.swift", lambda s: (
+    s.replace('Text("LumaView")', f'Text("{app_name}")')
+     .replace('.accessibilityLabel("LumaView")', f'.accessibilityLabel("{app_name}")')
+))
+
+replace_file("LumaView/ImageCanvasView.swift", lambda s: (
+    s.replace('Text("LumaView")', f'Text("{app_name}")')
+     .replace('?? "LumaView"', f'?? "{app_name}"')
+))
+
+replace_file("LumaView/ImageBrowserStore.swift", lambda s: (
+    s.replace('?? "LumaView"', f'?? "{app_name}"')
+     .replace('? "LumaView" :', f'? "{app_name}" :')
+))
+
+replace_file("LumaView/LumaSettingsView.swift", lambda s: (
+    s.replace('?? "LumaView"', f'?? "{app_name}"')
 ))
 
 for path in glob.glob(os.path.join(root, "LumaView/Resources/*.lproj/Localizable.strings")):

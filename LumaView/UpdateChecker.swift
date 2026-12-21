@@ -173,7 +173,7 @@ final class UpdateChecker: ObservableObject {
 
         var request = URLRequest(url: releaseURL)
         request.timeoutInterval = 10
-        request.setValue("LumaView update checker", forHTTPHeaderField: "User-Agent")
+        request.setValue("GlimView update checker", forHTTPHeaderField: "User-Agent")
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
 
         do {
@@ -196,7 +196,7 @@ final class UpdateChecker: ObservableObject {
         var fallback = URLRequest(url: LumaViewProjectLinks.latestReleasePage)
         fallback.httpMethod = "HEAD"
         fallback.timeoutInterval = 10
-        fallback.setValue("LumaView update checker", forHTTPHeaderField: "User-Agent")
+        fallback.setValue("GlimView update checker", forHTTPHeaderField: "User-Agent")
         do {
             let (_, response) = try await session.data(for: fallback)
             guard let response = response as? HTTPURLResponse, (200..<300).contains(response.statusCode),

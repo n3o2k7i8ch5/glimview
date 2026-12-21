@@ -75,12 +75,12 @@ enum MainMenuLocalization {
         (["Show Tab Bar", "显示标签页栏", "タブバーを表示"], "system.item.showTabBar"),
         (["Hide Tab Bar", "隐藏标签页栏", "タブバーを非表示"], "system.item.hideTabBar"),
         (["Show All Tabs", "显示所有标签页", "すべてのタブを表示"], "system.item.showAllTabs"),
-        (["About LumaView", "关于 LumaView", "LumaViewについて"], "system.item.about"),
+        (["About GlimView", "关于 GlimView", "GlimViewについて"], "system.item.about"),
         (["Services", "服务", "サービス"], "system.item.services"),
-        (["Hide LumaView", "隐藏 LumaView", "LumaViewを隠す"], "system.item.hideApp"),
+        (["Hide GlimView", "隐藏 GlimView", "GlimViewを隠す"], "system.item.hideApp"),
         (["Hide Others", "隐藏其他", "ほかを隠す"], "system.item.hideOthers"),
         (["Show All", "显示全部", "すべてを表示"], "system.item.showAll"),
-        (["Quit LumaView", "退出 LumaView", "LumaViewを終了"], "system.item.quit"),
+        (["Quit GlimView", "退出 GlimView", "GlimViewを終了"], "system.item.quit"),
         (["Close", "关闭", "閉じる"], "system.item.close"),
         (["Save", "存储", "保存"], "system.item.save"),
         (["Duplicate", "复制", "複製"], "system.item.duplicate"),
@@ -106,7 +106,7 @@ enum MainMenuLocalization {
         (["Minimize", "最小化", "しまう"], "system.item.minimize"),
         (["Zoom", "缩放", "拡大/縮小"], "system.item.zoom"),
         (["Bring All to Front", "全部置于最前", "すべてを手前に移動"], "system.item.bringAllToFront"),
-        (["LumaView Help", "LumaView 帮助", "LumaViewヘルプ"], "system.item.help")
+        (["GlimView Help", "GlimView 帮助", "GlimViewヘルプ"], "system.item.help")
     ]
 
     static func applyToMainMenu(_ l: L10n) {
@@ -1540,7 +1540,7 @@ private final class LumaBrandTitlebarView: NSView {
         mark.translatesAutoresizingMaskIntoConstraints = false
         addSubview(mark)
 
-        let title = NSTextField(labelWithString: "LumaView")
+        let title = NSTextField(labelWithString: "GlimView")
         title.font = .systemFont(ofSize: 14, weight: .semibold)
         title.textColor = .labelColor
         title.isBezeled = false
@@ -1565,7 +1565,7 @@ private final class LumaBrandTitlebarView: NSView {
         ])
 
         setAccessibilityElement(true)
-        setAccessibilityLabel("LumaView")
+        setAccessibilityLabel("GlimView")
     }
 
     required init?(coder: NSCoder) { nil }

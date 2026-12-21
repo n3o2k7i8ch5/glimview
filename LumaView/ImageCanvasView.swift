@@ -272,7 +272,7 @@ struct ImageCanvasView: View {
         // Scroll views do not reliably expose an AXValue on every macOS release.
         // Put the rotation in the accessible name as well, so VoiceOver and UI
         // regression tests can both observe the state change after a toolbar action.
-        .accessibilityLabel("\(browser.selectedFile?.name ?? "LumaView"), \(Int(rotation.degrees))°" + (browser.hasMultiplePDFPages ? ", " + l.text("pdf.pagePosition", browser.pdfPageIndex + 1, browser.pdfPageCount) : ""))
+        .accessibilityLabel("\(browser.selectedFile?.name ?? "GlimView"), \(Int(rotation.degrees))°" + (browser.hasMultiplePDFPages ? ", " + l.text("pdf.pagePosition", browser.pdfPageIndex + 1, browser.pdfPageCount) : ""))
         .accessibilityValue("\(absoluteZoomPercent ?? Int((browser.zoom * 100).rounded()))%, \(Int(rotation.degrees))°")
         .accessibilityIdentifier("image.rendered.\(browser.selectedFile?.name ?? "unknown")")
     }
@@ -293,7 +293,7 @@ struct ImageCanvasView: View {
             LumaMark(size: 116)
                 .accessibilityHidden(true)
                 .padding(.bottom, 4)
-            Text("LumaView")
+            Text("GlimView")
                 .font(.system(size: 34, weight: .bold, design: .rounded))
                 .tracking(-0.7)
                 .foregroundStyle(.primary)
