@@ -1,4 +1,4 @@
-"settings.title" = "Réglages de LumaView";
+"settings.title" = "Réglages de GlimView";
 "app.appearance" = "Apparence";
 "app.language" = "Langue";
 "language.automatic" = "Automatique";
@@ -8,7 +8,7 @@
 "settings.updates" = "Mises à jour";
 "settings.currentVersion" = "Version actuelle";
 "settings.updatePrivacy" = "Recherche les nouvelles versions sur GitHub.";
-"about.menu" = "À propos de LumaView";
+"about.menu" = "À propos de GlimView";
 "about.description" = "Parcourez, agrandissez et comparez vos images sur Mac.";
 "about.developer" = "Développeur";
 "about.website" = "Site officiel";
@@ -20,14 +20,14 @@
 "about.copyVersion" = "Copier la version";
 "about.versionCopied" = "Copié";
 "about.licenseUnavailable" = "Le texte de la licence fournie est indisponible.";
-"about.project" = "LumaView sur GitHub";
+"about.project" = "GlimView sur GitHub";
 "about.feedback" = "Signaler un problème sur GitHub";
-"update.available" = "LumaView %@ est disponible.";
+"update.available" = "GlimView %@ est disponible.";
 "update.menu.available" = "Voir la version %@";
 "update.menu.check" = "Rechercher les mises à jour…";
 "update.check.title" = "Mise à jour de logiciels";
-"update.check.upToDate" = "Vous utilisez la dernière version de LumaView.";
-"update.check.unavailable" = "LumaView n’a pas pu rechercher de mises à jour. Réessayez plus tard.";
+"update.check.upToDate" = "Vous utilisez la dernière version de GlimView.";
+"update.check.unavailable" = "GlimView n’a pas pu rechercher de mises à jour. Réessayez plus tard.";
 "button.ok" = "OK";
 "menu.browse" = "Parcourir";
 "menu.image" = "Image";
@@ -82,12 +82,12 @@
 "metadata.focalLength" = "Distance focale";
 "metadata.shutterCount" = "Déclenchements";
 "metadata.noExif" = "Cette image ne contient aucune métadonnée EXIF.";
-"system.item.about" = "À propos de LumaView";
+"system.item.about" = "À propos de GlimView";
 "system.item.services" = "Services";
-"system.item.hideApp" = "Masquer LumaView";
+"system.item.hideApp" = "Masquer GlimView";
 "system.item.hideOthers" = "Masquer les autres";
 "system.item.showAll" = "Tout afficher";
-"system.item.quit" = "Quitter LumaView";
+"system.item.quit" = "Quitter GlimView";
 "system.item.close" = "Fermer";
 "system.item.save" = "Enregistrer";
 "system.item.duplicate" = "Dupliquer";
@@ -113,7 +113,7 @@
 "system.item.minimize" = "Réduire";
 "system.item.zoom" = "Zoom";
 "system.item.bringAllToFront" = "Tout ramener au premier plan";
-"system.item.help" = "Aide LumaView";
+"system.item.help" = "Aide GlimView";
 "system.item.settings" = "Réglages…";
 "system.item.showTabBar" = "Afficher la barre d’onglets";
 "system.item.hideTabBar" = "Masquer la barre d’onglets";
@@ -128,7 +128,7 @@
 "metadata.pageSize" = "Dimensions de la page";
 "settings.general" = "Général";
 "settings.defaultApplications" = "Applications par défaut";
-"defaults.description" = "Choisissez les formats de fichiers à ouvrir par défaut avec LumaView.";
+"defaults.description" = "Choisissez les formats de fichiers à ouvrir par défaut avec GlimView.";
 "defaults.format" = "Format";
 "defaults.extensions" = "Extensions";
 "defaults.currentApplication" = "Application actuelle";
@@ -136,7 +136,7 @@
 "defaults.selectImages" = "Choisir les images";
 "defaults.clear" = "Effacer la sélection";
 "defaults.apply" = "Définir par défaut";
-"defaults.installFirst" = "Déplacez LumaView dans Applications avant de la définir comme application par défaut.";
+"defaults.installFirst" = "Déplacez GlimView dans Applications avant de la définir comme application par défaut.";
 "defaults.applied" = "%d formats de fichiers mis à jour.";
 "defaults.failed" = "Modification impossible : %@. Réessayez ou utilisez Lire les informations dans le Finder.";
 "defaults.cancelled" = "Annulé. Les modifications déjà appliquées sont conservées.";
@@ -170,9 +170,9 @@
 
 "button.downloadAndQuit" = "Télécharger et quitter";
 
-"update.quitHint" = "Ouvre la page de téléchargement, puis quitte LumaView et ferme toutes les fenêtres. Attendez la fermeture de l’app avant de la remplacer.";
+"update.quitHint" = "Ouvre la page de téléchargement, puis quitte GlimView et ferme toutes les fenêtres. Attendez la fermeture de l’app avant de la remplacer.";
 
-"update.downloadUnavailable" = "Impossible d’ouvrir la page de téléchargement. LumaView reste ouvert. Veuillez réessayer.";
+"update.downloadUnavailable" = "Impossible d’ouvrir la page de téléchargement. GlimView reste ouvert. Veuillez réessayer.";
 "language.followSystem" = "Suivre le système";
 
 "menu.openNewWindowsTitle" = "Ouvrir dans de nouvelles fenêtres";

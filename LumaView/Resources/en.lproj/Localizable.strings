@@ -1,4 +1,4 @@
-"settings.title" = "LumaView Settings";
+"settings.title" = "GlimView Settings";
 "app.appearance" = "Appearance";
 "app.language" = "Language";
 "language.automatic" = "Automatic";
@@ -8,7 +8,7 @@
 "settings.updates" = "Updates";
 "settings.currentVersion" = "Current version";
 "settings.updatePrivacy" = "Checks GitHub for new versions.";
-"about.menu" = "About LumaView";
+"about.menu" = "About GlimView";
 "about.description" = "Browse, zoom and compare images on your Mac.";
 "about.developer" = "Developer";
 "about.website" = "Website";
@@ -20,14 +20,14 @@
 "about.copyVersion" = "Copy Version";
 "about.versionCopied" = "Copied";
 "about.licenseUnavailable" = "The bundled license text is unavailable.";
-"about.project" = "LumaView on GitHub";
+"about.project" = "GlimView on GitHub";
 "about.feedback" = "Report an issue on GitHub";
-"update.available" = "LumaView %@ is available.";
+"update.available" = "GlimView %@ is available.";
 "update.menu.available" = "View Version %@";
 "update.menu.check" = "Check for Updates…";
 "update.check.title" = "Software Update";
-"update.check.upToDate" = "You’re using the latest version of LumaView.";
-"update.check.unavailable" = "LumaView could not check for updates. Please try again later.";
+"update.check.upToDate" = "You’re using the latest version of GlimView.";
+"update.check.unavailable" = "GlimView could not check for updates. Please try again later.";
 "button.ok" = "OK";
 "menu.browse" = "Browse";
 "menu.image" = "Image";
@@ -82,12 +82,12 @@
 "metadata.focalLength" = "Focal length";
 "metadata.shutterCount" = "Shutter count";
 "metadata.noExif" = "No EXIF metadata in this image.";
-"system.item.about" = "About LumaView";
+"system.item.about" = "About GlimView";
 "system.item.services" = "Services";
-"system.item.hideApp" = "Hide LumaView";
+"system.item.hideApp" = "Hide GlimView";
 "system.item.hideOthers" = "Hide Others";
 "system.item.showAll" = "Show All";
-"system.item.quit" = "Quit LumaView";
+"system.item.quit" = "Quit GlimView";
 "system.item.close" = "Close";
 "system.item.save" = "Save";
 "system.item.duplicate" = "Duplicate";
@@ -113,7 +113,7 @@
 "system.item.minimize" = "Minimize";
 "system.item.zoom" = "Zoom";
 "system.item.bringAllToFront" = "Bring All to Front";
-"system.item.help" = "LumaView Help";
+"system.item.help" = "GlimView Help";
 "system.item.settings" = "Settings…";
 "system.item.showTabBar" = "Show Tab Bar";
 "system.item.hideTabBar" = "Hide Tab Bar";
@@ -128,7 +128,7 @@
 "metadata.pageSize" = "Page size";
 "settings.general" = "General";
 "settings.defaultApplications" = "Default Applications";
-"defaults.description" = "Choose which file formats LumaView opens by default.";
+"defaults.description" = "Choose which file formats GlimView opens by default.";
 "defaults.format" = "Format";
 "defaults.extensions" = "Extensions";
 "defaults.currentApplication" = "Current app";
@@ -136,7 +136,7 @@
 "defaults.selectImages" = "Select images";
 "defaults.clear" = "Clear selection";
 "defaults.apply" = "Set as default";
-"defaults.installFirst" = "Move LumaView to Applications before setting it as the default app.";
+"defaults.installFirst" = "Move GlimView to Applications before setting it as the default app.";
 "defaults.applied" = "Updated %d file formats.";
 "defaults.failed" = "Could not change: %@. Try again or use Finder’s Get Info.";
 "defaults.cancelled" = "Cancelled. Changes already applied have been kept.";
@@ -170,9 +170,9 @@
 
 "button.downloadAndQuit" = "Go to Download and Quit";
 
-"update.quitHint" = "Opens the download page, then quits LumaView and closes all viewing windows. Replace the app only after it has quit.";
+"update.quitHint" = "Opens the download page, then quits GlimView and closes all viewing windows. Replace the app only after it has quit.";
 
-"update.downloadUnavailable" = "The download page could not be opened. LumaView will stay open. Please try again.";
+"update.downloadUnavailable" = "The download page could not be opened. GlimView will stay open. Please try again.";
 "language.followSystem" = "Follow System";
 
 "menu.openNewWindowsTitle" = "Open in New Windows";

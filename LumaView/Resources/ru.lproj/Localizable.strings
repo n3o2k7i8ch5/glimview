@@ -1,4 +1,4 @@
-"settings.title" = "Настройки LumaView";
+"settings.title" = "Настройки GlimView";
 "app.appearance" = "Оформление";
 "app.language" = "Язык";
 "language.automatic" = "Как в системе";
@@ -8,7 +8,7 @@
 "settings.updates" = "Обновления";
 "settings.currentVersion" = "Текущая версия";
 "settings.updatePrivacy" = "Проверка новых версий на GitHub.";
-"about.menu" = "О программе LumaView";
+"about.menu" = "О программе GlimView";
 "about.description" = "Просматривайте, увеличивайте и сравнивайте изображения на Mac.";
 "about.developer" = "Разработчик";
 "about.website" = "Сайт";
@@ -20,14 +20,14 @@
 "about.copyVersion" = "Скопировать версию";
 "about.versionCopied" = "Скопировано";
 "about.licenseUnavailable" = "Текст лицензии из комплекта приложения недоступен.";
-"about.project" = "LumaView на GitHub";
+"about.project" = "GlimView на GitHub";
 "about.feedback" = "Сообщить о проблеме на GitHub";
-"update.available" = "Доступна версия LumaView %@.";
+"update.available" = "Доступна версия GlimView %@.";
 "update.menu.available" = "Открыть страницу версии %@";
 "update.menu.check" = "Проверить обновления…";
 "update.check.title" = "Обновление ПО";
-"update.check.upToDate" = "У вас установлена последняя версия LumaView.";
-"update.check.unavailable" = "Не удалось проверить обновления LumaView. Повторите попытку позже.";
+"update.check.upToDate" = "У вас установлена последняя версия GlimView.";
+"update.check.unavailable" = "Не удалось проверить обновления GlimView. Повторите попытку позже.";
 "button.ok" = "ОК";
 "menu.browse" = "Навигация";
 "menu.image" = "Изображение";
@@ -82,12 +82,12 @@
 "metadata.focalLength" = "Фокусное расстояние";
 "metadata.shutterCount" = "Срабатывания затвора";
 "metadata.noExif" = "Это изображение не содержит данных EXIF.";
-"system.item.about" = "О программе LumaView";
+"system.item.about" = "О программе GlimView";
 "system.item.services" = "Службы";
-"system.item.hideApp" = "Скрыть LumaView";
+"system.item.hideApp" = "Скрыть GlimView";
 "system.item.hideOthers" = "Скрыть остальные";
 "system.item.showAll" = "Показать все";
-"system.item.quit" = "Завершить LumaView";
+"system.item.quit" = "Завершить GlimView";
 "system.item.close" = "Закрыть";
 "system.item.save" = "Сохранить";
 "system.item.duplicate" = "Дублировать";
@@ -113,7 +113,7 @@
 "system.item.minimize" = "Свернуть";
 "system.item.zoom" = "Масштабировать";
 "system.item.bringAllToFront" = "Все окна на передний план";
-"system.item.help" = "Справка LumaView";
+"system.item.help" = "Справка GlimView";
 "system.item.settings" = "Настройки…";
 "system.item.showTabBar" = "Показать панель вкладок";
 "system.item.hideTabBar" = "Скрыть панель вкладок";
@@ -128,7 +128,7 @@
 "metadata.pageSize" = "Размер страницы";
 "settings.general" = "Основные";
 "settings.defaultApplications" = "Приложения по умолчанию";
-"defaults.description" = "Выберите форматы файлов, которые LumaView будет открывать по умолчанию.";
+"defaults.description" = "Выберите форматы файлов, которые GlimView будет открывать по умолчанию.";
 "defaults.format" = "Формат";
 "defaults.extensions" = "Расширения";
 "defaults.currentApplication" = "Текущее приложение";
@@ -136,7 +136,7 @@
 "defaults.selectImages" = "Выбрать изображения";
 "defaults.clear" = "Снять выбор";
 "defaults.apply" = "Назначить по умолчанию";
-"defaults.installFirst" = "Сначала переместите LumaView в папку «Программы».";
+"defaults.installFirst" = "Сначала переместите GlimView в папку «Программы».";
 "defaults.applied" = "Обновлено форматов: %d.";
 "defaults.failed" = "Не удалось изменить: %@. Повторите попытку или откройте «Свойства» в Finder.";
 "defaults.cancelled" = "Отменено. Уже внесённые изменения сохранены.";
@@ -170,9 +170,9 @@
 
 "button.downloadAndQuit" = "Скачать и выйти";
 
-"update.quitHint" = "Откроется страница загрузки, затем LumaView завершит работу и закроет все окна просмотра. Заменяйте приложение только после его завершения.";
+"update.quitHint" = "Откроется страница загрузки, затем GlimView завершит работу и закроет все окна просмотра. Заменяйте приложение только после его завершения.";
 
-"update.downloadUnavailable" = "Не удалось открыть страницу загрузки. LumaView останется открытым. Повторите попытку позже.";
+"update.downloadUnavailable" = "Не удалось открыть страницу загрузки. GlimView останется открытым. Повторите попытку позже.";
 "language.followSystem" = "Как в системе";
 
 "menu.openNewWindowsTitle" = "Открыть в новых окнах";

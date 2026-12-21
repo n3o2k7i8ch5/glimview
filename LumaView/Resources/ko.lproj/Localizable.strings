@@ -1,4 +1,4 @@
-"settings.title" = "LumaView 설정";
+"settings.title" = "GlimView 설정";
 "app.appearance" = "화면 모드";
 "app.language" = "언어";
 "language.automatic" = "시스템 설정 사용";
@@ -8,7 +8,7 @@
 "settings.updates" = "업데이트";
 "settings.currentVersion" = "현재 버전";
 "settings.updatePrivacy" = "GitHub에서 새 버전을 확인합니다.";
-"about.menu" = "LumaView에 관하여";
+"about.menu" = "GlimView에 관하여";
 "about.description" = "Mac에서 이미지를 둘러보고 확대하고 비교할 수 있습니다.";
 "about.developer" = "개발자";
 "about.website" = "공식 웹사이트";
@@ -20,13 +20,13 @@
 "about.copyVersion" = "버전 복사";
 "about.versionCopied" = "복사됨";
 "about.licenseUnavailable" = "앱에 포함된 라이선스 문서를 읽을 수 없습니다.";
-"about.project" = "GitHub에서 LumaView 보기";
+"about.project" = "GitHub에서 GlimView 보기";
 "about.feedback" = "GitHub에서 문제 보고";
-"update.available" = "LumaView %@ 버전을 사용할 수 있습니다.";
+"update.available" = "GlimView %@ 버전을 사용할 수 있습니다.";
 "update.menu.available" = "새 버전 %@ 보기";
 "update.menu.check" = "업데이트 확인…";
 "update.check.title" = "소프트웨어 업데이트";
-"update.check.upToDate" = "최신 버전의 LumaView를 사용 중입니다.";
+"update.check.upToDate" = "최신 버전의 GlimView를 사용 중입니다.";
 "update.check.unavailable" = "업데이트를 확인할 수 없습니다. 나중에 다시 시도하십시오.";
 "button.ok" = "확인";
 "menu.browse" = "탐색";
@@ -82,12 +82,12 @@
 "metadata.focalLength" = "초점 거리";
 "metadata.shutterCount" = "셔터 횟수";
 "metadata.noExif" = "이 이미지에 EXIF 정보가 없습니다.";
-"system.item.about" = "LumaView에 관하여";
+"system.item.about" = "GlimView에 관하여";
 "system.item.services" = "서비스";
-"system.item.hideApp" = "LumaView 가리기";
+"system.item.hideApp" = "GlimView 가리기";
 "system.item.hideOthers" = "기타 가리기";
 "system.item.showAll" = "모두 보기";
-"system.item.quit" = "LumaView 종료";
+"system.item.quit" = "GlimView 종료";
 "system.item.close" = "닫기";
 "system.item.save" = "저장";
 "system.item.duplicate" = "복제";
@@ -113,7 +113,7 @@
 "system.item.minimize" = "최소화";
 "system.item.zoom" = "확대/축소";
 "system.item.bringAllToFront" = "모두 앞으로 가져오기";
-"system.item.help" = "LumaView 도움말";
+"system.item.help" = "GlimView 도움말";
 "system.item.settings" = "설정…";
 "system.item.showTabBar" = "탭 막대 보기";
 "system.item.hideTabBar" = "탭 막대 가리기";
@@ -128,7 +128,7 @@
 "metadata.pageSize" = "페이지 크기";
 "settings.general" = "일반";
 "settings.defaultApplications" = "기본 앱";
-"defaults.description" = "LumaView를 기본 앱으로 사용할 파일 형식을 선택하세요.";
+"defaults.description" = "GlimView를 기본 앱으로 사용할 파일 형식을 선택하세요.";
 "defaults.format" = "파일 형식";
 "defaults.extensions" = "확장자";
 "defaults.currentApplication" = "현재 앱";
@@ -136,7 +136,7 @@
 "defaults.selectImages" = "이미지 모두 선택";
 "defaults.clear" = "선택 해제";
 "defaults.apply" = "기본 앱으로 설정";
-"defaults.installFirst" = "먼저 LumaView를 응용 프로그램 폴더로 이동하세요.";
+"defaults.installFirst" = "먼저 GlimView를 응용 프로그램 폴더로 이동하세요.";
 "defaults.applied" = "파일 형식 %d개를 설정했습니다.";
 "defaults.failed" = "설정하지 못한 형식: %@. 다시 시도하거나 Finder의 정보 가져오기에서 변경하세요.";
 "defaults.cancelled" = "취소했습니다. 이미 적용된 변경 사항은 유지됩니다.";
@@ -170,9 +170,9 @@
 
 "button.downloadAndQuit" = "다운로드 페이지로 이동 후 종료";
 
-"update.quitHint" = "다운로드 페이지를 연 다음 LumaView와 모든 보기 윈도우를 닫습니다. 앱이 종료된 후에 교체하세요.";
+"update.quitHint" = "다운로드 페이지를 연 다음 GlimView와 모든 보기 윈도우를 닫습니다. 앱이 종료된 후에 교체하세요.";
 
-"update.downloadUnavailable" = "다운로드 페이지를 열 수 없습니다. LumaView는 종료되지 않습니다. 다시 시도해 주세요.";
+"update.downloadUnavailable" = "다운로드 페이지를 열 수 없습니다. GlimView는 종료되지 않습니다. 다시 시도해 주세요.";
 "language.followSystem" = "시스템 설정 따르기";
 
 "menu.openNewWindowsTitle" = "새 윈도우에서 열기";

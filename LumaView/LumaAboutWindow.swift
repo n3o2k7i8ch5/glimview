@@ -20,7 +20,7 @@ struct LumaAboutVersion {
     }
 
     var copyText: String? {
-        number.map { "LumaView \($0)" + (build.map { " (\($0))" } ?? "") }
+        number.map { "GlimView \($0)" + (build.map { " (\($0))" } ?? "") }
     }
 }
 
@@ -147,7 +147,7 @@ private struct LumaAboutView: View {
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 64, height: 64)
                     .accessibilityHidden(true)
-                Text("LumaView")
+                Text("GlimView")
                     .font(.system(size: 24, weight: .semibold))
                     .accessibilityAddTraits(.isHeader)
                 if let number = version.number, let copyText = version.copyText {
