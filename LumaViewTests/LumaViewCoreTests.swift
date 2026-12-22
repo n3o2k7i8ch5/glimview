@@ -525,7 +525,7 @@ final class LumaViewCoreTests: XCTestCase {
                     model.select(DefaultImageFormat.common[0], enabled: true)
                     model.select(DefaultImageFormat.common[1], enabled: true)
                     let size = CGSize(width: 560, height: tab == 0 ? 280 : 510)
-                    let root = LumaSettingsView(updateChecker: UpdateChecker(defaults: preferences), defaultApplications: model, initialTab: tab)
+                    let root = LumaSettingsView(updateChecker: UpdateChecker(), defaultApplications: model, initialTab: tab)
                         .defaultAppStorage(preferences)
                     let host = NSHostingView(rootView: root)
                     let window = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
@@ -2539,10 +2539,7 @@ final class LumaViewCoreTests: XCTestCase {
         configuration.protocolClasses = [UpdateFallbackURLProtocol.self]
         let session = URLSession(configuration: configuration)
         defer { session.invalidateAndCancel() }
-        let suite = "LumaViewTests.update-fallback.\(UUID().uuidString)"
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
-        let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.0.0"), session: session, defaults: defaults)
+        let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.0.0"), session: session)
         await checker.checkForUpdate(force: true, announceResult: true)
         XCTAssertEqual(checker.notice, .available)
         XCTAssertEqual(checker.availableUpdate?.version, "v1.3.2")
@@ -2555,13 +2552,10 @@ final class LumaViewCoreTests: XCTestCase {
         configuration.protocolClasses = [UpdateFallbackURLProtocol.self]
         let session = URLSession(configuration: configuration)
         defer { session.invalidateAndCancel() }
-        let suite = "LumaViewTests.download-quit.\(UUID().uuidString)"
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
         var events: [String] = []
         var acceptsURL = false
         let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.0.0"), session: session,
-            defaults: defaults, openURL: { url in
+            openURL: { url in
                 XCTAssertEqual(url.absoluteString, "https://github.com/ixiehao/LumaView/releases/tag/v1.3.2")
                 events.append("open")
                 return acceptsURL
@@ -2587,72 +2581,44 @@ final class LumaViewCoreTests: XCTestCase {
         configuration.protocolClasses = [UnsafeUpdateFallbackURLProtocol.self]
         let session = URLSession(configuration: configuration)
         defer { session.invalidateAndCancel() }
-        let suite = "LumaViewTests.update-unsafe.\(UUID().uuidString)"
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
-        let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.0.0"), session: session, defaults: defaults)
+        let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.0.0"), session: session)
         await checker.checkForUpdate(force: true, announceResult: true)
         XCTAssertEqual(checker.notice, .unavailable)
         XCTAssertNil(checker.availableUpdate)
     }
 
     @MainActor
-    func testUpdateIntervalPersistsAcrossCheckerInstances() async throws {
-        let suiteName = "LumaViewTests.update-interval.\(UUID().uuidString)"
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
-        defaults.removePersistentDomain(forName: suiteName)
-        defer { defaults.removePersistentDomain(forName: suiteName) }
-
-        UpdateCheckURLProtocol.reset()
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.protocolClasses = [UpdateCheckURLProtocol.self]
-        let session = URLSession(configuration: configuration)
-        let referenceDate = Date(timeIntervalSinceReferenceDate: 123_456)
-        let key = "last-checked"
-
-        let first = UpdateChecker(
-            currentVersion: ReleaseVersion(tag: "1.2.1"),
-            session: session,
-            defaults: defaults,
-            lastCheckedDefaultsKey: key,
-            now: { referenceDate }
-        )
-        await first.checkForUpdate()
-        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 1)
-        XCTAssertEqual(defaults.object(forKey: key) as? Date, referenceDate)
-
-        let second = UpdateChecker(
-            currentVersion: ReleaseVersion(tag: "1.2.1"),
-            session: session,
-            defaults: defaults,
-            lastCheckedDefaultsKey: key,
-            now: { referenceDate.addingTimeInterval(60) }
-        )
-        await second.checkForUpdate()
-        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 1, "A relaunch inside the interval must not call GitHub again")
-
-        let due = UpdateChecker(
-            currentVersion: ReleaseVersion(tag: "1.2.1"),
-            session: session,
-            defaults: defaults,
-            lastCheckedDefaultsKey: key,
-            now: { referenceDate.addingTimeInterval(12 * 60 * 60) }
-        )
-        await due.checkForUpdate()
-        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 2)
-    }
-
-    @MainActor
-    func testManualUpdateJoinsAutomaticCheckAndDismissesBanner() async throws {
-        let suite = "LumaViewTests.updates.\(UUID().uuidString)"
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
+    func testEveryLaunchChecksForUpdatesAndLaterWindowsWaitForTheInterval() async throws {
         UpdateCheckURLProtocol.reset()
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [UpdateCheckURLProtocol.self]
         let session = URLSession(configuration: configuration)
         defer { session.invalidateAndCancel() }
-        let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.0.0"), session: session, defaults: defaults)
+        var date = Date(timeIntervalSinceReferenceDate: 123_456)
+
+        let first = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.2.1"), session: session, now: { date })
+        await first.checkForUpdate()
+        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 1)
+        date.addTimeInterval(60)
+        await first.checkForUpdate()
+        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 1, "Another window inside the interval must not call GitHub again")
+
+        let relaunched = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.2.1"), session: session, now: { date })
+        await relaunched.checkForUpdate()
+        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 2, "Every launch must check again")
+        date.addTimeInterval(12 * 60 * 60)
+        await relaunched.checkForUpdate()
+        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 3)
+    }
+
+    @MainActor
+    func testManualUpdateJoinsAutomaticCheckAndDismissesBanner() async throws {
+        UpdateCheckURLProtocol.reset()
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [UpdateCheckURLProtocol.self]
+        let session = URLSession(configuration: configuration)
+        defer { session.invalidateAndCancel() }
+        let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.0.0"), session: session)
         var notices: [UpdateCheckNotice] = []
         checker.noticeHandler = { notices.append($0) }
         let automatic = Task { await checker.checkForUpdate() }
@@ -2669,10 +2635,10 @@ final class LumaViewCoreTests: XCTestCase {
         XCTAssertTrue(checker.hasUpdate, "Dismissal must not remove the settings/help download action")
         await checker.checkForUpdate(force: true)
         XCTAssertFalse(checker.showsUpdateBanner, "The same version must stay dismissed")
-        let current = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.2.1"), session: session, defaults: defaults)
+        let current = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.2.1"), session: session)
         await current.checkForUpdate(force: true, announceResult: true)
         XCTAssertEqual(current.notice, .upToDate)
-        let failure = UpdateChecker(session: session, releaseURL: URL(string: "https://example.invalid/fail")!, defaults: defaults)
+        let failure = UpdateChecker(session: session, releaseURL: URL(string: "https://example.invalid/fail")!)
         await failure.checkForUpdate(force: true, announceResult: true)
         XCTAssertEqual(failure.notice, .unavailable)
         XCTAssertFalse(failure.isChecking)
@@ -2680,33 +2646,20 @@ final class LumaViewCoreTests: XCTestCase {
 
     @MainActor
     func testUpdateCheckRecoversWhenTheSystemClockMovesBackwards() async throws {
-        let suiteName = "LumaViewTests.update-clock.\(UUID().uuidString)"
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
-        defer { defaults.removePersistentDomain(forName: suiteName) }
-        let referenceDate = Date(timeIntervalSinceReferenceDate: 123_456)
-        let key = "last-checked"
-        defaults.set(referenceDate.addingTimeInterval(24 * 60 * 60), forKey: key)
-
         UpdateCheckURLProtocol.reset()
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [UpdateCheckURLProtocol.self]
         let session = URLSession(configuration: configuration)
         defer { session.invalidateAndCancel() }
-        let checker = UpdateChecker(
-            currentVersion: ReleaseVersion(tag: "1.2.1"),
-            session: session,
-            defaults: defaults,
-            lastCheckedDefaultsKey: key,
-            now: { referenceDate }
-        )
+        var date = Date(timeIntervalSinceReferenceDate: 123_456)
+        let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.2.1"), session: session, now: { date })
 
         await checker.checkForUpdate()
-        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 1,
-                       "A future persisted timestamp must not suppress update checks")
-        XCTAssertEqual(defaults.object(forKey: key) as? Date, referenceDate)
+        date.addTimeInterval(-24 * 60 * 60)
         await checker.checkForUpdate()
-        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 1,
-                       "A successful check must restore the normal throttle")
+        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 2, "A future timestamp must not suppress update checks")
+        await checker.checkForUpdate()
+        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 2, "A successful check must restore the normal throttle")
     }
 
     @MainActor

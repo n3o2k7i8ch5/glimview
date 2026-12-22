@@ -123,8 +123,8 @@ a commit, tag, signing identity, or notarization credential on their behalf.
 ## Update feed
 
 LumaView uses a lightweight update check: it reads only the
-latest public GitHub release metadata at most once every 12 hours, including
-across app launches. Before the first public release, create the repository at the configured
+latest public GitHub release metadata at every app launch, and at most once every
+12 hours while the app stays open. Before the first public release, create the repository at the configured
 slug or update `LumaViewProjectLinks.repositorySlug` in
 `LumaView/UpdateChecker.swift`. The expected release link is strictly limited
 to that repository's HTTPS `/releases/` path, and draft or prerelease tags are

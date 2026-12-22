@@ -98,8 +98,6 @@ final class UpdateChecker: ObservableObject {
     private let currentVersion: ReleaseVersion
     private let releaseURL: URL
     private let expectedRepositoryPath: String
-    private let defaults: UserDefaults
-    private let lastCheckedDefaultsKey: String
     private let now: () -> Date
     @Published private(set) var isChecking = false
     @Published private(set) var dismissedUpdateVersion: String?
@@ -111,15 +109,12 @@ final class UpdateChecker: ObservableObject {
     private let quitApplication: () -> Void
 
     private static let checkInterval: TimeInterval = 12 * 60 * 60
-    nonisolated static let defaultLastCheckedDefaultsKey = "luma.update.last-checked-at"
 
     init(
         currentVersion: ReleaseVersion? = nil,
         session: URLSession = .shared,
         releaseURL: URL = LumaViewProjectLinks.latestReleaseAPI,
         expectedRepositoryPath: String = LumaViewProjectLinks.repositorySlug,
-        defaults: UserDefaults = .standard,
-        lastCheckedDefaultsKey: String = UpdateChecker.defaultLastCheckedDefaultsKey,
         now: @escaping () -> Date = Date.init,
         openURL: ((URL) -> Bool)? = nil,
         quitApplication: (() -> Void)? = nil
@@ -128,12 +123,9 @@ final class UpdateChecker: ObservableObject {
         self.session = session
         self.releaseURL = releaseURL
         self.expectedRepositoryPath = expectedRepositoryPath
-        self.defaults = defaults
-        self.lastCheckedDefaultsKey = lastCheckedDefaultsKey
         self.now = now
         self.openURL = openURL ?? { NSWorkspace.shared.open($0) }
         self.quitApplication = quitApplication ?? { NSApp.terminate(nil) }
-        self.lastCheckedAt = defaults.object(forKey: lastCheckedDefaultsKey) as? Date
     }
 
     var hasUpdate: Bool { availableUpdate != nil }
@@ -159,9 +151,7 @@ final class UpdateChecker: ObservableObject {
         shouldAnnounceResult = announceResult
         var outcome: UpdateCheckNotice = .unavailable
         defer {
-            let completedAt = now()
-            lastCheckedAt = completedAt
-            defaults.set(completedAt, forKey: lastCheckedDefaultsKey)
+            lastCheckedAt = now()
             isChecking = false
             let announce = shouldAnnounceResult
             shouldAnnounceResult = false
