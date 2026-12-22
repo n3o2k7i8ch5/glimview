@@ -12,17 +12,18 @@ sips -z 512 512 "$ICON_PNG" --out "$ROOT_DIR/LumaView/Assets.xcassets/AppIcon.ap
 cp "$ICON_PNG" "$ROOT_DIR/LumaView/Assets.xcassets/LumaLogo.imageset/LumaLogo-RoundedFrame.png"
 cp "$ICON_SVG" "$ROOT_DIR/Branding/LumaAppIcon-RoundedFrame.svg"
 cp "$ICON_SVG" "$ROOT_DIR/Branding/LumaLogo-RoundedFrame.svg"
+cp "$ROOT_DIR/glimview/README.md" "$ROOT_DIR/README.md"
 
 /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $APP_NAME" "$ROOT_DIR/LumaView/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleName $APP_NAME" "$ROOT_DIR/LumaView/Info.plist"
 
-python3 - "$ROOT_DIR" "$APP_NAME" "$BUNDLE_ID" "$GITHUB_OWNER" "$GITHUB_REPO" "$WEBSITE_URL" "$UPSTREAM_REPO" <<'PY'
+python3 - "$ROOT_DIR" "$APP_NAME" "$BUNDLE_ID" "$GITHUB_OWNER" "$GITHUB_REPO" "$WEBSITE_URL" <<'PY'
 import glob
 import os
 import re
 import sys
 
-root, app_name, bundle_id, gh_owner, gh_repo, website_url, upstream_repo = sys.argv[1:]
+root, app_name, bundle_id, gh_owner, gh_repo, website_url = sys.argv[1:]
 
 def replace_file(rel_path, transform):
     path = os.path.join(root, rel_path)
@@ -105,24 +106,6 @@ for path in glob.glob(os.path.join(root, "LumaView/Resources/*.lproj/Localizable
     if updated != content:
         with open(path, "w", encoding="utf-8") as f:
             f.write(updated)
-
-def patch_readme(s):
-    header = (
-        f"# {app_name}\n\n"
-        f"**A lightweight native image viewer for macOS.**\n\n"
-        f"> Based on [LumaView](https://github.com/{upstream_repo}) "
-        f"(MIT License, Copyright © 2026 LumaView contributors). See [LICENSE](LICENSE) for details.\n"
-    )
-    if s.startswith(f"# {app_name}\n"):
-        return s
-    return re.sub(
-        r'^# LumaView\n+\*\*A lightweight native image viewer for macOS\.\*\*\n+',
-        header + "\n",
-        s,
-        count=1,
-    )
-
-replace_file("README.md", patch_readme)
 PY
 
 echo "Rebrand applied: $APP_NAME ($BUNDLE_ID) -> https://github.com/$GITHUB_REPO"

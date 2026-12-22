@@ -17,6 +17,13 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/:language(zh|ja|ko|fr|es|ru){,/**}",
+        "destination": "/",
+        "type": 302
+      }
     ]
   }
 }
