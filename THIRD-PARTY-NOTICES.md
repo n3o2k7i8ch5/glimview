@@ -14,6 +14,10 @@ The macOS app uses [Tabler Icons Outline v3.57.0](https://github.com/tabler/tabl
 
 The website ships the selected outlines locally in its SVG sprite. See the [website notice](website/THIRD-PARTY-NOTICES.md).
 
+## Sparkle
+
+The macOS app installs its updates with [Sparkle](https://sparkle-project.org) under the MIT License. The license is in `LumaView/Resources/Sparkle-LICENSE.txt` and in the app bundle.
+
 ## LumaView brand assets
 
 `Branding/LumaLogo-RoundedFrame.svg` and `Branding/LumaAppIcon-RoundedFrame.svg`

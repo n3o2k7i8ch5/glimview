@@ -1,5 +1,7 @@
 # LumaView documentation
 
+> These guides come from LumaView. How GlimView differs, updates itself and is released: [glimview/AKTUALIZACJA.md](../glimview/AKTUALIZACJA.md) (in Polish).
+
 Start with the [product README](../README.md) and [contributing guide](../CONTRIBUTING.md). Commands in these guides run from the repository root unless stated otherwise.
 
 | Stage | Guide |
@@ -10,5 +12,3 @@ Start with the [product README](../README.md) and [contributing guide](../CONTRI
 | Maintain the website | [Website guide](WEBSITE.md) · [公开素材](PROMOTION.md) |
 | Protect users and respect rights | [Privacy](../PRIVACY.md) · [Security](../SECURITY.md) · [License](../LICENSE) · [Third-party notices](../THIRD-PARTY-NOTICES.md) · [Demo assets](assets/README_DEMO_ASSETS.md) |
 | Collaborate | [Code of conduct](../CODE_OF_CONDUCT.md) |
-
-Product documentation: [English](../README.md) · [简体中文](../README.zh-CN.md) · [日本語](../README.ja.md).

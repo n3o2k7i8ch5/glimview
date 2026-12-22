@@ -22,7 +22,7 @@ GlimView is a free, light photo viewer for macOS. Open a photo from Finder and p
 - Separate windows for comparing photos, each with its own zoom and folder.
 - Animated GIF and WebP, and PDF pages with `↑` and `↓`.
 - Light and dark appearance.
-- No account, telemetry or uploads. The app only asks GitHub whether a new version is out.
+- No account, telemetry or uploads. The app only checks whether a new version is out.
 - English, Chinese, French, Russian, Spanish, Japanese and Korean.
 
 ## Formats
@@ -39,7 +39,7 @@ GlimView needs macOS 12 or later, on Apple silicon or Intel.
 2. In Finder, Control-click a photo and choose **Open With → GlimView**.
 3. To open photos with a double-click, go to **Settings → Default Applications**, select the formats and choose **Set as default**.
 
-The app is signed and notarized by Apple. To update it, quit GlimView and drag the new version to Applications. To remove it, move it to the Trash.
+The app is signed and notarized by Apple. It tells you when a new version is out and installs it when you agree. Versions up to 1.3.12 can't do that yet: quit GlimView and drag the new version to Applications. To remove the app, move it to the Trash.
 
 ## Shortcuts
 
@@ -60,6 +60,8 @@ The app is signed and notarized by Apple. To update it, quit GlimView and drag t
 ## Building
 
 Open `LumaView.xcodeproj` in Xcode, select the LumaView scheme and press `⌘R`. Before a pull request, run `./Scripts/validate-project.sh`.
+
+The source is LumaView with the changes from the [`glimview`](glimview) folder applied by a script. Edit only that folder: everything else is generated. [How it works](glimview/AKTUALIZACJA.md) (in Polish).
 
 Found a problem? [Report it](https://github.com/n3o2k7i8ch5/glimview/issues) or write to daniwan.apps@gmail.com.
 

@@ -379,6 +379,11 @@ final class LumaViewAppDelegate: NSObject, NSApplicationDelegate {
         if isHostedUnitTest { return }
 #endif
         startMonitoringMemoryPressure()
+        // Tests stay offline: XCTest sets the first variable, the UI tests set the second.
+        let environment = ProcessInfo.processInfo.environment
+        if environment["XCTestConfigurationFilePath"] == nil, environment["LUMAVIEW_DISABLE_UPDATE_CHECK"] != "1" {
+            LumaViewWindowRegistry.shared.updateChecker.start()
+        }
         // UI tests exercise the same AppKit document-window route as Finder without
         // driving an NSOpenPanel or depending on a developer's Desktop. This input is
         // intentionally inert unless an XCTest process supplies an existing local file.
@@ -665,11 +670,9 @@ final class LumaViewWindowRegistry: ObservableObject {
 
     let updateChecker = UpdateChecker()
     let batchOpenNotice = BatchOpenNotice()
-    private var updatePresenter: UpdateNoticePresenter?
 
     private var updateObserver: AnyCancellable?
     private init() {
-        updatePresenter = UpdateNoticePresenter(checker: updateChecker)
         updateObserver = updateChecker.objectWillChange.sink { [weak self] in self?.objectWillChange.send() }
     }
     @Published private(set) var activeBrowser: ImageBrowserStore?
@@ -995,11 +998,6 @@ final class LumaViewWindowController: NSWindowController, NSWindowDelegate, NSTo
             browser.openPrepared(.file(documentURL))
         }
         refreshTitle()
-        // XCTest supplies this flag so UI coverage stays offline, deterministic and
-        // independent of GitHub availability. Normal launches retain the update check.
-        if ProcessInfo.processInfo.environment["LUMAVIEW_DISABLE_UPDATE_CHECK"] != "1" {
-            Task { await updateChecker.checkForUpdate() }
-        }
     }
 
     required init?(coder: NSCoder) { nil }
@@ -1706,12 +1704,11 @@ struct LumaViewApp: App {
             // Preserve macOS Help and its command search; these are extra app links.
             CommandGroup(after: .help) {
                 Button(l.text("update.menu.check")) {
-                    Task { await updateChecker.checkForUpdate(force: true, announceResult: true) }
+                    updateChecker.checkForUpdates()
                 }
-                .disabled(updateChecker.isChecking)
-                if let update = updateChecker.availableUpdate {
-                    Button(l.text("update.menu.available", update.version)) {
-                        updateChecker.openDownloadPage()
+                if let version = updateChecker.availableVersion {
+                    Button(l.text("update.menu.available", version)) {
+                        updateChecker.checkForUpdates()
                     }
                 }
                 Divider()

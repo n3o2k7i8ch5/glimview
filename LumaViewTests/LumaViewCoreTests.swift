@@ -1399,6 +1399,7 @@ final class LumaViewCoreTests: XCTestCase {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 400), styleMask: [], backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
         window.contentView = host
+        window.appearance = NSAppearance(named: .aqua)
         defer { window.close(); browser.suspendCanvasRendering() }
         var uncoveredPageColor: NSColor?
         func sample(_ name: String) throws -> NSColor {
@@ -2088,12 +2089,12 @@ final class LumaViewCoreTests: XCTestCase {
     }
 
     func testAboutVersionAndBundledLicenses() throws {
-        XCTAssertEqual(LumaAboutVersion(version: "1.3.11", build: "28").copyText, "LumaView 1.3.11 (28)")
-        XCTAssertEqual(LumaAboutVersion(version: "1.3.10", build: "1.3.10").copyText, "LumaView 1.3.10")
-        XCTAssertEqual(LumaAboutVersion(version: "1.3.10", build: " ").copyText, "LumaView 1.3.10")
-        XCTAssertEqual(LumaAboutVersion(version: nil, build: "27").copyText, "LumaView 27")
+        XCTAssertEqual(LumaAboutVersion(version: "1.3.11", build: "28").copyText, "GlimView 1.3.11 (28)")
+        XCTAssertEqual(LumaAboutVersion(version: "1.3.10", build: "1.3.10").copyText, "GlimView 1.3.10")
+        XCTAssertEqual(LumaAboutVersion(version: "1.3.10", build: " ").copyText, "GlimView 1.3.10")
+        XCTAssertEqual(LumaAboutVersion(version: nil, build: "27").copyText, "GlimView 27")
         XCTAssertNil(LumaAboutVersion(version: nil, build: nil).copyText)
-        XCTAssertEqual(LumaViewProjectLinks.developer.absoluteString, "https://github.com/ixiehao")
+        XCTAssertEqual(LumaViewProjectLinks.developer.absoluteString, "https://daniwan.web.app/")
         XCTAssertTrue(try XCTUnwrap(LumaAboutLicense.lumaView.licenseText()).contains("LumaView contributors"))
         XCTAssertTrue(try XCTUnwrap(LumaAboutLicense.tablerIcons.licenseText()).contains("Paweł Kuna"))
     }
@@ -2152,7 +2153,7 @@ final class LumaViewCoreTests: XCTestCase {
         let version = LumaAboutVersion(bundle: .main)
         let versionNumber = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
         let buildNumber = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String)
-        let expected = "LumaView " + versionNumber + (buildNumber == versionNumber ? "" : " (\(buildNumber))")
+        let expected = "GlimView " + versionNumber + (buildNumber == versionNumber ? "" : " (\(buildNumber))")
         try press(.copyVersion, code: 49, text: " ")
         XCTAssertEqual(version.copyText, expected)
         XCTAssertEqual(clipboard.string(forType: .string), expected)
@@ -2163,15 +2164,15 @@ final class LumaViewCoreTests: XCTestCase {
         ] {
             window.applyPreferences(localization: L10n(language: language), appearance: .light)
             try press(.website)
-            XCTAssertEqual(openedURLs.last?.absoluteString, "https://ixiehao.github.io/LumaView/" + path)
+            XCTAssertEqual(openedURLs.last?.absoluteString, "https://glimview.web.app/" + path)
         }
         try press(.source)
         try press(.reportIssue)
         try press(.developer)
         XCTAssertEqual(openedURLs.suffix(3).map(\.absoluteString), [
-            "https://github.com/ixiehao/LumaView",
-            "https://github.com/ixiehao/LumaView/issues/new/choose",
-            "https://github.com/ixiehao"
+            "https://github.com/n3o2k7i8ch5/glimview",
+            "https://github.com/n3o2k7i8ch5/glimview/issues/new/choose",
+            "https://daniwan.web.app/"
         ])
         XCTAssertEqual(openedURLs.count, 10)
         XCTAssertFalse(window.isVisible)
@@ -2225,7 +2226,7 @@ final class LumaViewCoreTests: XCTestCase {
         let routes: [(AppLanguage, String)] = [(.english, ""), (.chinese, "zh/"), (.french, "fr/"),
             (.russian, "ru/"), (.spanish, "es/"), (.japanese, "ja/"), (.korean, "ko/")]
         for (language, route) in routes {
-            XCTAssertEqual(LumaViewProjectLinks.website(for: language).absoluteString, "https://ixiehao.github.io/LumaView/" + route)
+            XCTAssertEqual(LumaViewProjectLinks.website(for: language).absoluteString, "https://glimview.web.app/" + route)
             let l = L10n(language: language)
             XCTAssertEqual(l.languageName(.automatic), l.text("language.followSystem"))
             XCTAssertEqual(l.languageName(.chinese), "简体中文")
@@ -2501,165 +2502,6 @@ final class LumaViewCoreTests: XCTestCase {
         XCTAssertEqual(bitmap.width, 2_048)
         XCTAssertEqual(bitmap.height, 1_024)
         XCTAssertNil(ImageDecoder.printBitmap(for: file, maxPixelSize: 2_048, isCancelled: { true }))
-    }
-
-    func testReleaseUpdateOnlyAcceptsNewStableVersionsFromLumaViewRepository() throws {
-        let installed = try XCTUnwrap(ReleaseVersion(tag: "1.2.1"))
-        let release = GitHubRelease(
-            tagName: "v1.3.0",
-            htmlURL: try XCTUnwrap(URL(string: "https://github.com/ixiehao/LumaView/releases/tag/v1.3.0")),
-            draft: false,
-            prerelease: false
-        )
-
-        XCTAssertEqual(release.update(newerThan: installed, expectedRepositoryPath: "ixiehao/LumaView")?.version, "v1.3.0")
-        XCTAssertNil(GitHubRelease(
-            tagName: "v9.0.0",
-            htmlURL: try XCTUnwrap(URL(string: "https://github.com/other/LumaView/releases/tag/v9.0.0")),
-            draft: false,
-            prerelease: false
-        ).update(newerThan: installed, expectedRepositoryPath: "ixiehao/LumaView"))
-        XCTAssertNil(GitHubRelease(
-            tagName: "v1.4.0",
-            htmlURL: try XCTUnwrap(URL(string: "https://github.com/ixiehao/LumaView/releases/tag/v1.4.0")),
-            draft: false,
-            prerelease: true
-        ).update(newerThan: installed, expectedRepositoryPath: "ixiehao/LumaView"))
-        XCTAssertNil(GitHubRelease(
-            tagName: "1.2.1",
-            htmlURL: try XCTUnwrap(URL(string: "https://github.com/ixiehao/LumaView/releases/tag/v1.2.1")),
-            draft: false,
-            prerelease: false
-        ).update(newerThan: installed, expectedRepositoryPath: "ixiehao/LumaView"))
-    }
-
-    @MainActor
-    func testUpdateFallsBackToOfficialLatestReleaseWhenAPIIsUnavailable() async throws {
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.protocolClasses = [UpdateFallbackURLProtocol.self]
-        let session = URLSession(configuration: configuration)
-        defer { session.invalidateAndCancel() }
-        let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.0.0"), session: session)
-        await checker.checkForUpdate(force: true, announceResult: true)
-        XCTAssertEqual(checker.notice, .available)
-        XCTAssertEqual(checker.availableUpdate?.version, "v1.3.2")
-        XCTAssertEqual(checker.availableUpdate?.downloadURL.absoluteString, "https://github.com/ixiehao/LumaView/releases/tag/v1.3.2")
-    }
-
-    @MainActor
-    func testDownloadAndQuitRequiresAnUpdateAndSuccessfulBrowserHandoff() async throws {
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.protocolClasses = [UpdateFallbackURLProtocol.self]
-        let session = URLSession(configuration: configuration)
-        defer { session.invalidateAndCancel() }
-        var events: [String] = []
-        var acceptsURL = false
-        let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.0.0"), session: session,
-            openURL: { url in
-                XCTAssertEqual(url.absoluteString, "https://github.com/ixiehao/LumaView/releases/tag/v1.3.2")
-                events.append("open")
-                return acceptsURL
-            }, quitApplication: { events.append("quit") })
-        XCTAssertFalse(checker.openDownloadAndQuit())
-        XCTAssertTrue(events.isEmpty)
-        await checker.checkForUpdate(force: true)
-        XCTAssertFalse(checker.openDownloadAndQuit())
-        XCTAssertEqual(events, ["open"], "Failed handoff must preserve all viewer windows")
-        XCTAssertEqual(checker.notice, .downloadUnavailable)
-        acceptsURL = true
-        events.removeAll()
-        XCTAssertTrue(checker.openDownloadPage())
-        XCTAssertEqual(events, ["open"], "Viewing a release must preserve all viewer windows")
-        events.removeAll()
-        XCTAssertTrue(checker.openDownloadAndQuit())
-        XCTAssertEqual(events, ["open", "quit"], "Quit normally only after the browser accepts the page")
-    }
-
-    @MainActor
-    func testUpdateFallbackRejectsUnexpectedRedirect() async throws {
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.protocolClasses = [UnsafeUpdateFallbackURLProtocol.self]
-        let session = URLSession(configuration: configuration)
-        defer { session.invalidateAndCancel() }
-        let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.0.0"), session: session)
-        await checker.checkForUpdate(force: true, announceResult: true)
-        XCTAssertEqual(checker.notice, .unavailable)
-        XCTAssertNil(checker.availableUpdate)
-    }
-
-    @MainActor
-    func testEveryLaunchChecksForUpdatesAndLaterWindowsWaitForTheInterval() async throws {
-        UpdateCheckURLProtocol.reset()
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.protocolClasses = [UpdateCheckURLProtocol.self]
-        let session = URLSession(configuration: configuration)
-        defer { session.invalidateAndCancel() }
-        var date = Date(timeIntervalSinceReferenceDate: 123_456)
-
-        let first = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.2.1"), session: session, now: { date })
-        await first.checkForUpdate()
-        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 1)
-        date.addTimeInterval(60)
-        await first.checkForUpdate()
-        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 1, "Another window inside the interval must not call GitHub again")
-
-        let relaunched = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.2.1"), session: session, now: { date })
-        await relaunched.checkForUpdate()
-        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 2, "Every launch must check again")
-        date.addTimeInterval(12 * 60 * 60)
-        await relaunched.checkForUpdate()
-        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 3)
-    }
-
-    @MainActor
-    func testManualUpdateJoinsAutomaticCheckAndDismissesBanner() async throws {
-        UpdateCheckURLProtocol.reset()
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.protocolClasses = [UpdateCheckURLProtocol.self]
-        let session = URLSession(configuration: configuration)
-        defer { session.invalidateAndCancel() }
-        let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.0.0"), session: session)
-        var notices: [UpdateCheckNotice] = []
-        checker.noticeHandler = { notices.append($0) }
-        let automatic = Task { await checker.checkForUpdate() }
-        for _ in 0..<100 where !checker.isChecking { await Task.yield() }
-        XCTAssertTrue(checker.isChecking)
-        await checker.checkForUpdate(force: true, announceResult: true)
-        await automatic.value
-        XCTAssertFalse(checker.isChecking)
-        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 1)
-        XCTAssertEqual(notices, [.available])
-        XCTAssertTrue(checker.showsUpdateBanner)
-        checker.dismissBanner()
-        XCTAssertFalse(checker.showsUpdateBanner)
-        XCTAssertTrue(checker.hasUpdate, "Dismissal must not remove the settings/help download action")
-        await checker.checkForUpdate(force: true)
-        XCTAssertFalse(checker.showsUpdateBanner, "The same version must stay dismissed")
-        let current = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.2.1"), session: session)
-        await current.checkForUpdate(force: true, announceResult: true)
-        XCTAssertEqual(current.notice, .upToDate)
-        let failure = UpdateChecker(session: session, releaseURL: URL(string: "https://example.invalid/fail")!)
-        await failure.checkForUpdate(force: true, announceResult: true)
-        XCTAssertEqual(failure.notice, .unavailable)
-        XCTAssertFalse(failure.isChecking)
-    }
-
-    @MainActor
-    func testUpdateCheckRecoversWhenTheSystemClockMovesBackwards() async throws {
-        UpdateCheckURLProtocol.reset()
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.protocolClasses = [UpdateCheckURLProtocol.self]
-        let session = URLSession(configuration: configuration)
-        defer { session.invalidateAndCancel() }
-        var date = Date(timeIntervalSinceReferenceDate: 123_456)
-        let checker = UpdateChecker(currentVersion: ReleaseVersion(tag: "1.2.1"), session: session, now: { date })
-
-        await checker.checkForUpdate()
-        date.addTimeInterval(-24 * 60 * 60)
-        await checker.checkForUpdate()
-        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 2, "A future timestamp must not suppress update checks")
-        await checker.checkForUpdate()
-        XCTAssertEqual(UpdateCheckURLProtocol.requestCount, 2, "A successful check must restore the normal throttle")
     }
 
     @MainActor
@@ -3120,7 +2962,7 @@ final class LumaViewCoreTests: XCTestCase {
 }
 
 private class UpdateFallbackURLProtocol: URLProtocol {
-    class var resultURL: URL { URL(string: "https://github.com/ixiehao/LumaView/releases/tag/v1.3.2")! }
+    class var resultURL: URL { URL(string: "https://github.com/n3o2k7i8ch5/glimview/releases/tag/v1.3.2")! }
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
     override func startLoading() {
@@ -3149,7 +2991,7 @@ private final class UpdateCheckURLProtocol: URLProtocol {
     override func startLoading() {
         Self.counter.increment()
 
-        let body = Data(#"{"tag_name":"v1.2.1","html_url":"https://github.com/ixiehao/LumaView/releases/tag/v1.2.1","draft":false,"prerelease":false}"#.utf8)
+        let body = Data(#"{"tag_name":"v1.2.1","html_url":"https://github.com/n3o2k7i8ch5/glimview/releases/tag/v1.2.1","draft":false,"prerelease":false}"#.utf8)
         let response = HTTPURLResponse(
             url: request.url!,
             statusCode: request.url?.path == "/fail" ? 503 : 200,

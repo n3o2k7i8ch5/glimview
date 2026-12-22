@@ -27,14 +27,18 @@ struct LumaAboutVersion {
 enum LumaAboutLicense: String, CaseIterable, Identifiable {
     case lumaView = "LumaView"
     case tablerIcons = "Tabler Icons"
+    case sparkle = "Sparkle"
 
     var id: Self { self }
     var noticeTitle: String { self == .tablerIcons ? "MIT · \(LumaIconKind.tablerVersion)" : "MIT" }
 
     func licenseText(in bundle: Bundle = .main) -> String? {
-        let name = self == .lumaView ? "LICENSE" : "Tabler-Icons-LICENSE"
-        let fileExtension = self == .lumaView ? nil : "txt"
-        guard let url = bundle.url(forResource: name, withExtension: fileExtension) else { return nil }
+        let name = switch self {
+        case .lumaView: "LICENSE"
+        case .tablerIcons: "Tabler-Icons-LICENSE.txt"
+        case .sparkle: "Sparkle-LICENSE.txt"
+        }
+        guard let url = bundle.url(forResource: name, withExtension: nil) else { return nil }
         return try? String(contentsOf: url, encoding: .utf8)
     }
 }
@@ -170,7 +174,7 @@ private struct LumaAboutView: View {
                 HStack(spacing: 4) {
                     Text(localization.text("about.developer"))
                         .foregroundStyle(.secondary)
-                    projectLink("about.developer", label: "ixiehao", control: .developer)
+                    projectLink("about.developer", label: "DanIwan", control: .developer)
                 }
                 Spacer(minLength: 0)
                 Button(localization.text("about.license")) { actions.showingLicenses = true }

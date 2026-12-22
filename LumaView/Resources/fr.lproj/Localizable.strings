@@ -7,7 +7,7 @@
 "settings.interface" = "Interface";
 "settings.updates" = "Mises à jour";
 "settings.currentVersion" = "Version actuelle";
-"settings.updatePrivacy" = "Recherche les nouvelles versions sur GitHub.";
+"settings.updatePrivacy" = "Recherche les nouvelles versions sur glimview.web.app.";
 "about.menu" = "À propos de GlimView";
 "about.description" = "Parcourez, agrandissez et comparez vos images sur Mac.";
 "about.developer" = "Développeur";

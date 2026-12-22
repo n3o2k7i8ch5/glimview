@@ -7,7 +7,7 @@
 "settings.interface" = "インターフェイス";
 "settings.updates" = "アップデート";
 "settings.currentVersion" = "現在のバージョン";
-"settings.updatePrivacy" = "GitHub で新しいバージョンを確認します。";
+"settings.updatePrivacy" = "glimview.web.app で新しいバージョンを確認します。";
 "about.menu" = "GlimViewについて";
 "about.description" = "Mac で画像を閲覧・拡大・比較できます。";
 "about.developer" = "開発者";
