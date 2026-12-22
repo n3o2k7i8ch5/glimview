@@ -7,8 +7,8 @@
   <meta name="description" content="A free photo viewer for the Mac. Open a photo from Finder and go through the whole folder with the arrow keys. Opens camera RAW, HEIC, PSD and PDF.">
   <meta name="color-scheme" content="light dark">
   <meta name="darkreader-lock">
-  <meta name="theme-color" content="#f4fafe" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a151d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4fafe" data-scheme="light" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a151d" data-scheme="dark" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="canonical" href="https://glimview.web.app/">
   <meta property="og:title" content="GlimView: open one photo, browse the whole folder">
@@ -16,7 +16,8 @@
   <meta property="og:image" content="https://glimview.web.app/assets/og-image.jpg">
   <meta property="og:url" content="https://glimview.web.app/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="theme.js"></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true">
@@ -39,6 +40,7 @@
       <a href="#formats">Formats</a>
       <a href="#questions">Questions</a>
       <a href="https://daniwan.web.app/">More apps</a>
+      <button class="theme" type="button" aria-label="Dark theme" hidden><svg class="light-only" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg><svg class="dark-only" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
       <a class="button small" href="https://github.com/n3o2k7i8ch5/glimview/releases/download/v1.3.13/GlimView-1.3.13-Mac-Universal.dmg" data-download>Download</a>
     </div>
   </nav>
@@ -72,7 +74,7 @@
       <path d="M0 558h960v9c0 10-13 17-32 17H32c-19 0-32-7-32-17Z" fill="url(#deck)"/>
       <path d="M405 558h150c0 6-4 9-10 9H415c-6 0-10-3-10-9Z" fill="#9496a8"/>
     </svg>
-    <div class="pocket"><picture><source srcset="assets/window-3-dark.webp" media="(prefers-color-scheme: dark)"><img class="photo" src="assets/window-3.webp" alt="" width="1500" height="1087"></picture><picture><source srcset="assets/window-2-dark.webp" media="(prefers-color-scheme: dark)"><img class="photo" src="assets/window-2.webp" alt="" width="1500" height="1087"></picture><picture><source srcset="assets/window-1-dark.webp" media="(prefers-color-scheme: dark)"><img class="photo" src="assets/window-1.webp" alt="" width="1500" height="1087"></picture></div>
+    <div class="pocket"><picture><source srcset="assets/window-3-dark.webp" data-scheme="dark" media="(prefers-color-scheme: dark)"><img class="photo" src="assets/window-3.webp" alt="" width="1500" height="1087"></picture><picture><source srcset="assets/window-2-dark.webp" data-scheme="dark" media="(prefers-color-scheme: dark)"><img class="photo" src="assets/window-2.webp" alt="" width="1500" height="1087"></picture><picture><source srcset="assets/window-1-dark.webp" data-scheme="dark" media="(prefers-color-scheme: dark)"><img class="photo" src="assets/window-1.webp" alt="" width="1500" height="1087"></picture></div>
     <div class="keys"><button type="button" aria-label="Previous photo" data-step="-1">←</button><button type="button" aria-label="Next photo" data-step="1">→</button><span>Try the arrows</span></div>
   </div>
 
@@ -87,12 +89,12 @@
           <p>Open the downloaded file and drag GlimView to Applications.</p>
         </li>
         <li>
-          <div class="visual"><svg class="wallpaper" aria-hidden="true"><use href="#dunes"/></svg><picture><source srcset="assets/finder-dark.webp" media="(prefers-color-scheme: dark)"><img class="finder" src="assets/finder.webp" alt="A folder of photos in Finder with the menu Open With, GlimView" width="1520" height="990" loading="lazy"></picture></div>
+          <div class="visual"><svg class="wallpaper" aria-hidden="true"><use href="#dunes"/></svg><picture><source srcset="assets/finder-dark.webp" data-scheme="dark" media="(prefers-color-scheme: dark)"><img class="finder" src="assets/finder.webp" alt="A folder of photos in Finder with the menu Open With, GlimView" width="1520" height="990" loading="lazy"></picture></div>
           <h3>2. Open a photo from Finder</h3>
           <p>Control-click it and choose Open With, then GlimView. To use a double-click instead, make GlimView the default app in its settings.</p>
         </li>
         <li>
-          <div class="visual"><svg class="wallpaper" aria-hidden="true"><use href="#dunes"/></svg><picture><source srcset="assets/window-2-dark.webp" media="(prefers-color-scheme: dark)"><img class="shot" src="assets/window-2.webp" alt="" width="1500" height="1087" loading="lazy"></picture><div class="caps" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd></div></div>
+          <div class="visual"><svg class="wallpaper" aria-hidden="true"><use href="#dunes"/></svg><picture><source srcset="assets/window-2-dark.webp" data-scheme="dark" media="(prefers-color-scheme: dark)"><img class="shot" src="assets/window-2.webp" alt="" width="1500" height="1087" loading="lazy"></picture><div class="caps" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd></div></div>
           <h3>3. Press the arrow keys</h3>
           <p>The right arrow shows the next photo in the folder and the left arrow the previous one.</p>
         </li>
@@ -111,11 +113,11 @@
           <li><strong>A closer look:</strong> zoom in, move around, rotate and print.</li>
         </ul>
       </div>
-      <figure class="visual details"><svg class="wallpaper" aria-hidden="true"><use href="#dunes"/></svg><picture><source srcset="assets/window-info-dark.webp" media="(prefers-color-scheme: dark)"><img class="shot" src="assets/window-info.webp" alt="A coastal photo open in GlimView" width="1500" height="1087" loading="lazy"></picture><picture><source srcset="assets/info-dark.webp" media="(prefers-color-scheme: dark)"><img class="info" src="assets/info.webp" alt="Image information with the file name, dimensions, camera, lens, exposure time, aperture, ISO and focal length" width="552" height="744" loading="lazy"></picture></figure>
+      <figure class="visual details"><svg class="wallpaper" aria-hidden="true"><use href="#dunes"/></svg><picture><source srcset="assets/window-info-dark.webp" data-scheme="dark" media="(prefers-color-scheme: dark)"><img class="shot" src="assets/window-info.webp" alt="A coastal photo open in GlimView" width="1500" height="1087" loading="lazy"></picture><picture><source srcset="assets/info-dark.webp" data-scheme="dark" media="(prefers-color-scheme: dark)"><img class="info" src="assets/info.webp" alt="Image information with the file name, dimensions, camera, lens, exposure time, aperture, ISO and focal length" width="552" height="744" loading="lazy"></picture></figure>
     </section>
 
     <section class="wrap split flip">
-      <figure class="visual flipped compare" role="img" aria-label="Two mountain photos in separate GlimView windows"><svg class="wallpaper" aria-hidden="true"><use href="#dunes"/></svg><picture><source srcset="assets/compare-2-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/compare-2.webp" alt="" width="1100" height="825" loading="lazy"></picture><picture><source srcset="assets/compare-1-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/compare-1.webp" alt="" width="1100" height="825" loading="lazy"></picture></figure>
+      <figure class="visual flipped compare" role="img" aria-label="Two mountain photos in separate GlimView windows"><svg class="wallpaper" aria-hidden="true"><use href="#dunes"/></svg><picture><source srcset="assets/compare-2-dark.webp" data-scheme="dark" media="(prefers-color-scheme: dark)"><img src="assets/compare-2.webp" alt="" width="1100" height="825" loading="lazy"></picture><picture><source srcset="assets/compare-1-dark.webp" data-scheme="dark" media="(prefers-color-scheme: dark)"><img src="assets/compare-1.webp" alt="" width="1100" height="825" loading="lazy"></picture></figure>
       <div>
         <h2>Compare two photos</h2>
         <p class="intro">Open each one in its own window and put them next to each other.</p>
