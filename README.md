@@ -67,4 +67,4 @@ Found a problem? [Report it](https://github.com/n3o2k7i8ch5/glimview/issues) or 
 
 ## License
 
-[MIT](LICENSE). GlimView is based on [LumaView](https://github.com/ixiehao/LumaView), © 2026 LumaView contributors, and the source code keeps its original names. Icons are credited in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Photos on the website and in this file are from [Unsplash](https://unsplash.com/license).
+[MIT](LICENSE). GlimView is based on [LumaView](https://github.com/ixiehao/LumaView), © 2026 Xie Hao, and the source code keeps its original names. Icons are credited in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Photos on the website and in this file are from [Unsplash](https://unsplash.com/license).
