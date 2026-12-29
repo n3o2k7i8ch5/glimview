@@ -7,6 +7,18 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>GlimView</title>
         <sparkle:bundleIdentifier>com.glimview.browser</sparkle:bundleIdentifier>
         <item>
+            <title>2.0.1</title>
+            <pubDate>Tue, 29 Dec 2026 23:05:12 +0100</pubDate>
+            <sparkle:version>32</sparkle:version>
+            <sparkle:shortVersionString>2.0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Fixed Image Information popover sizing, positioning below the toolbar, and scrolling for long metadata. Restored Command-Q and improved keyboard shortcut handling, including Command-= to zoom in. Also keeps Image Information open while a folder finishes indexing, shows bundled preview dimensions for Sketch documents, and rejects invalid PDF files before opening them.
+
+Based on LumaView 2.0.1.
+]]></description>
+            <enclosure url="https://github.com/n3o2k7i8ch5/glimview/releases/download/v2.0.1/GlimView-2.0.1-Mac-Universal.dmg" length="4005658" type="application/octet-stream" sparkle:edSignature="OX9j6ppA1qZhnV0eA/ohmBi8HEssCB6zowrQDT8imPX44kiiIGa3p4wAL/R5QWxEVRHSzrt3X8yVfSo2pRYWBA=="/>
+        </item>
+        <item>
             <title>2.0.0</title>
             <pubDate>Mon, 28 Dec 2026 22:31:33 +0100</pubDate>
             <sparkle:version>31</sparkle:version>
@@ -33,6 +45,6 @@ This is the last version you need to download by hand.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: S6SRVBAgH815vDJL/ZiZpehGL0lKnNV9Z7CS9GvwEaCIqgJBQ5rYoPqncDWFYt112aVT7b8yNjMKEJjrNZ0rBA==
-length: 2255
+edSignature: 75hpdyvGJY+ci9OQZV3nEs4ZW0akOvxEm6t38nMDFcI2hgs4GxW9P+G2getTEtSqyadpcWHy2xuT1DHV8hdrAg==
+length: 3348
 -->
