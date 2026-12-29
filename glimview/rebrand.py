@@ -131,8 +131,8 @@ def updates():
             Task { await updateChecker.checkForUpdate() }
         }
 """, "")
-        s.replace("""        startMonitoringMemoryPressure()
-        // UI tests""", """        startMonitoringMemoryPressure()
+        s.replace("""        installKeyboardMonitor()
+        // UI tests""", """        installKeyboardMonitor()
         // Tests stay offline: XCTest sets the first variable, the UI tests set the second.
         let environment = ProcessInfo.processInfo.environment
         if environment["XCTestConfigurationFilePath"] == nil, environment["LUMAVIEW_DISABLE_UPDATE_CHECK"] != "1" {

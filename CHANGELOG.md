@@ -4,22 +4,51 @@ All notable user-facing changes are recorded here. Version numbers follow
 `MAJOR.MINOR.PATCH`; a release tag must be `vX.Y.Z` and match the app's
 marketing version.
 
+## 2.0.1 — 2026-12-29
+
+### English
+
+- Fixed oversized Image Information popovers and clipped translations, especially on Intel Macs. Long metadata can now be scrolled on small screens.
+- Position Image Information below the toolbar instead of covering the information button.
+- Restore Command-Q and route viewer keyboard shortcuts through the owning AppKit window, including Command-= for zooming in.
+- Keep Image Information open while a folder finishes indexing, and show bundled preview dimensions for Sketch documents.
+- Handle invalid update responses without incorrectly reporting that the app is up to date.
+- Reject files with a PDF extension but no PDF header before opening them in Core Graphics, preventing a potential crash.
+
+### 简体中文
+
+- 修复 Intel Mac 等环境下图片信息浮窗尺寸异常和多语言文字被遮挡的问题。小屏幕上可滚动查看较长的图片信息。
+- 调整图片信息浮窗的位置，从工具栏下方弹出，避免遮挡信息按钮。
+- 修复 ⌘Q 无法退出，并统一看图快捷键的原生窗口路由；⌘= 也可用于放大。
+- 修复目录索引完成时图片信息可能被误关闭的问题，并显示 Sketch 文档内嵌预览的尺寸。
+- 修复异常更新响应被误判为当前版本已是最新版的问题。
+- 打开 PDF 前检查文件头，避免非 PDF 内容被错误识别后触发系统解码崩溃。
+
+### 日本語
+
+- Intel Mac などで画像情報ポップオーバーが大きくなりすぎたり、翻訳された文字が隠れたりする問題を修正しました。小さな画面でも長い画像情報をスクロールできます。
+- 画像情報ポップオーバーをツールバーの下に表示し、情報ボタンを覆わないように修正しました。
+- ⌘Q で終了できるように修正し、画像操作のショートカットを AppKit ウインドウ経由に統一しました。⌘= でも拡大できます。
+- フォルダの索引作成中も画像情報を維持し、Sketch 書類の内蔵プレビューのサイズを表示するように修正しました。
+- 更新情報が不正な場合に最新版と誤って表示する問題を修正しました。
+- PDF の拡張子を持つファイルのヘッダーを確認し、PDF 以外の内容によるシステムのデコード時のクラッシュを防ぎます。
+
 ## 2.0.0 — 2026-12-28
 
 ### English
 
 - First release signed with Developer ID and notarized by Apple, with a simpler first-launch experience on macOS.
-- Separate, signed Apple Silicon and Intel installers with SHA-256 checksums.
+- The notarized Intel installer and SHA-256 checksum are available. The Apple Silicon installer is undergoing Apple notarization.
 
 ### 简体中文
 
 - 首个采用 Developer ID 签名并通过 Apple 公证的正式版本，简化 macOS 首次安装与启动体验。
-- Apple 芯片和 Intel 安装包均采用正式签名并提供 SHA-256 校验文件。
+- Intel 正式签名公证版和 SHA-256 校验文件已发布，Apple Silicon 安装包公证中。
 
 ### 日本語
 
 - Developer ID 署名と Apple の公証に対応した初の正式版です。macOS で初回起動しやすくなりました。
-- Apple Silicon 版と Intel 版の署名済みインストーラを個別に提供し、SHA-256 チェックサムを添付しています。
+- Intel 版の公証済みインストーラと SHA-256 チェックサムを公開しました。Apple Silicon 版は公証処理中です。
 
 ## 1.3.13 — 2026-12-22
 
